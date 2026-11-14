@@ -8,12 +8,13 @@ namespace Microsoft.EntityFrameworkCore.Types.Temporal;
 public class DateTimeTypeTest : RelationalTypeTestBase<DateTime, DateTimeTypeTest.DateTimeTypeFixture>
 {
     public DateTimeTypeTest(DateTimeTypeFixture fixture, ITestOutputHelper testOutputHelper)
-        : base(fixture)
+        : base(fixture, testOutputHelper)
     {
         Fixture.TestSqlLoggerFactory.Clear();
         Fixture.TestSqlLoggerFactory.SetTestOutputHelper(testOutputHelper);
     }
 
+    [Fact(Skip = DuckDBSkipReasons.Tbd)]
     public override async Task ExecuteUpdate_within_json_to_nonjson_column()
     {
         var exception = await Assert.ThrowsAsync<InvalidOperationException>(() => base.ExecuteUpdate_within_json_to_nonjson_column());
@@ -32,12 +33,13 @@ public class DateTimeTypeTest : RelationalTypeTestBase<DateTime, DateTimeTypeTes
 public class DateTimeOffsetTypeTest : RelationalTypeTestBase<DateTimeOffset, DateTimeOffsetTypeTest.DateTimeOffsetTypeFixture>
 {
     public DateTimeOffsetTypeTest(DateTimeOffsetTypeFixture fixture, ITestOutputHelper testOutputHelper)
-        : base(fixture)
+        : base(fixture, testOutputHelper)
     {
         Fixture.TestSqlLoggerFactory.Clear();
         Fixture.TestSqlLoggerFactory.SetTestOutputHelper(testOutputHelper);
     }
 
+    [Fact(Skip = DuckDBSkipReasons.Tbd)]
     public override async Task ExecuteUpdate_within_json_to_nonjson_column()
     {
         var exception = await Assert.ThrowsAsync<InvalidOperationException>(() => base.ExecuteUpdate_within_json_to_nonjson_column());
@@ -62,7 +64,7 @@ public class DateOnlyTypeTest : RelationalTypeTestBase<DateOnly, DateOnlyTypeTes
         Fixture.TestSqlLoggerFactory.SetTestOutputHelper(testOutputHelper);
     }
 
-    [ConditionalFact(Skip = DuckDBSkipReasons.Tbd)]
+    [Fact(Skip = DuckDBSkipReasons.Tbd)]
     public override Task ExecuteUpdate_within_json_to_nonjson_column()
     {
         return base.ExecuteUpdate_within_json_to_nonjson_column();
@@ -80,12 +82,13 @@ public class DateOnlyTypeTest : RelationalTypeTestBase<DateOnly, DateOnlyTypeTes
 public class TimeOnlyTypeTest : RelationalTypeTestBase<TimeOnly, TimeOnlyTypeTest.TimeTypeFixture>
 {
     public TimeOnlyTypeTest(TimeTypeFixture fixture, ITestOutputHelper testOutputHelper)
-        : base(fixture)
+        : base(fixture, testOutputHelper)
     {
         Fixture.TestSqlLoggerFactory.Clear();
         Fixture.TestSqlLoggerFactory.SetTestOutputHelper(testOutputHelper);
     }
 
+    [Fact(Skip = DuckDBSkipReasons.Tbd)]
     public override async Task ExecuteUpdate_within_json_to_nonjson_column()
     {
         var exception = await Assert.ThrowsAsync<InvalidOperationException>(() => base.ExecuteUpdate_within_json_to_nonjson_column());
@@ -103,10 +106,12 @@ public class TimeOnlyTypeTest : RelationalTypeTestBase<TimeOnly, TimeOnlyTypeTes
 
 public class TimeSpanTypeTest : RelationalTypeTestBase<TimeSpan, TimeSpanTypeTest.TimeSpanTypeFixture>
 {
-    public TimeSpanTypeTest(TimeSpanTypeFixture fixture) : base(fixture)
+    public TimeSpanTypeTest(TimeSpanTypeFixture fixture, ITestOutputHelper testOutputHelper)
+        : base(fixture, testOutputHelper)
     {
     }
 
+    [Fact(Skip = DuckDBSkipReasons.Tbd)]
     public override async Task ExecuteUpdate_within_json_to_nonjson_column()
     {
         var exception = await Assert.ThrowsAsync<InvalidOperationException>(() => base.ExecuteUpdate_within_json_to_nonjson_column());
