@@ -10,12 +10,6 @@ public class UpdatesDuckDBTest : UpdatesRelationalTestBase<UpdatesDuckDBTest.Upd
     {
     }
 
-    [Theory(Skip = DuckDBSkipReasons.Tbd), InlineData(false), InlineData(true)]
-    public override async Task Can_change_type_of_pk_to_pk_dependent_by_replacing_with_new_dependent(bool async)
-    {
-        await base.Can_change_type_of_pk_to_pk_dependent_by_replacing_with_new_dependent(async);
-    }
-
     [Fact(Skip = DuckDBSkipReasons.Tbd)]
     public override Task Can_use_shared_columns_with_conversion()
     {
