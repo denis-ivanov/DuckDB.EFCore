@@ -10,12 +10,6 @@ public class UpdatesDuckDBTest : UpdatesRelationalTestBase<UpdatesDuckDBTest.Upd
     {
     }
 
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task Can_use_shared_columns_with_conversion()
-    {
-        return base.Can_use_shared_columns_with_conversion();
-    }
-
     public override void Identifiers_are_generated_correctly()
     {
         using var context = CreateContext();
