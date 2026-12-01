@@ -4,6 +4,10 @@
 
 version: "1.0"
 linter: qodana-cdnet
+bootstrap: |
+  set -e
+  curl -fsSL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh
+  bash /tmp/dotnet-install.sh --channel 11.0 --install-dir /usr/share/dotnet
 dotnet:
   solution: DuckDB.EFCore.slnx
 profile:
