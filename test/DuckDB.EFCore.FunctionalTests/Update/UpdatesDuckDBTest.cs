@@ -10,12 +10,6 @@ public class UpdatesDuckDBTest : UpdatesRelationalTestBase<UpdatesDuckDBTest.Upd
     {
     }
 
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task Can_change_enums_with_conversion()
-    {
-        return base.Can_change_enums_with_conversion();
-    }
-
     [Theory(Skip = DuckDBSkipReasons.Tbd)]
     [InlineData(false)]
     [InlineData(true)]
