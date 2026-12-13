@@ -1,4 +1,6 @@
-﻿namespace Microsoft.EntityFrameworkCore;
+﻿using Xunit;
+
+namespace Microsoft.EntityFrameworkCore;
 
 public class SerializationDuckDBTest : SerializationTestBase<F1DuckDBFixture>
 {
