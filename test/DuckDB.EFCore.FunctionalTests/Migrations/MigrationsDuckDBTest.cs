@@ -76,12 +76,6 @@ public class MigrationsDuckDBTest : MigrationsTestBase<MigrationsDuckDBTest.Migr
         return base.Add_foreign_key_with_name();
     }
 
-    public override async Task Add_json_columns_to_existing_table()
-    {
-        var exception = await Assert.ThrowsAsync<DuckDBException>(async () => await base.Add_json_columns_to_existing_table());
-        Assert.Equal("Parser Error: Adding columns with constraints not yet supported", exception.Message);
-    }
-
     [Fact(Skip = DuckDBSkipReasons.Tbd)]
     public override Task Add_primary_key_composite_with_name()
     {
@@ -214,12 +208,6 @@ public class MigrationsDuckDBTest : MigrationsTestBase<MigrationsDuckDBTest.Migr
     public override Task Alter_column_make_required_with_null_data()
     {
         return base.Alter_column_make_required_with_null_data();
-    }
-
-    public override async Task Alter_column_make_non_computed()
-    {
-        var exception = await Assert.ThrowsAsync<DuckDBException>(async () => await base.Alter_column_make_non_computed());
-        Assert.Equal("Parser Error: Adding columns with constraints not yet supported", exception.Message);
     }
 
     [Fact(Skip = DuckDBSkipReasons.Tbd)]
