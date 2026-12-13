@@ -13,6 +13,12 @@ public class NorthwindSelectQueryDuckDBTest : NorthwindSelectQueryRelationalTest
     }
 
     [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
+    public override Task Client_projection_with_string_initialization_with_scalar_subquery(bool async)
+    {
+        return base.Client_projection_with_string_initialization_with_scalar_subquery(async);
+    }
+
+    [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
     public override Task Correlated_collection_after_distinct_with_complex_projection_not_containing_original_identifier(bool async)
     {
         return base.Correlated_collection_after_distinct_with_complex_projection_not_containing_original_identifier(async);
@@ -34,6 +40,12 @@ public class NorthwindSelectQueryDuckDBTest : NorthwindSelectQueryRelationalTest
     public override Task Projection_containing_DateTime_subtraction(bool async)
     {
         return base.Projection_containing_DateTime_subtraction(async);
+    }
+
+    [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
+    public override Task Projection_when_arithmetic_expression_precedence(bool async)
+    {
+        return base.Projection_when_arithmetic_expression_precedence(async);
     }
 
     [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]

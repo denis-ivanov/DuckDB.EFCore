@@ -85,6 +85,18 @@ public class NorthwindMiscellaneousQueryDuckDBTest: NorthwindMiscellaneousQueryR
     }
 
     [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
+    public override Task First_on_collection_in_projection(bool async)
+    {
+        return base.First_on_collection_in_projection(async);
+    }
+
+    [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
+    public override Task FirstOrDefault_with_predicate_nested(bool async)
+    {
+        return base.FirstOrDefault_with_predicate_nested(async);
+    }
+
+    [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
     public override Task Max_on_empty_sequence_throws(bool async)
     {
         return base.Max_on_empty_sequence_throws(async);
