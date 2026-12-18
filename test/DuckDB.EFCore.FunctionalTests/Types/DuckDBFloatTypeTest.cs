@@ -1,12 +1,12 @@
 ﻿using Microsoft.EntityFrameworkCore.TestUtilities;
-using Xunit.Abstractions;
+using Xunit;
 
 namespace Microsoft.EntityFrameworkCore.Types;
 
 public class DuckDBFloatTypeTest : RelationalTypeTestBase<float, DuckDBFloatTypeTest.FloatTypeFixture>
 {
     public DuckDBFloatTypeTest(FloatTypeFixture fixture, ITestOutputHelper testOutputHelper)
-        : base(fixture)
+        : base(fixture, testOutputHelper)
     {
         Fixture.TestSqlLoggerFactory.Clear();
         Fixture.TestSqlLoggerFactory.SetTestOutputHelper(testOutputHelper);

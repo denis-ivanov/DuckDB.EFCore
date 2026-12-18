@@ -1,12 +1,12 @@
 ﻿using Microsoft.EntityFrameworkCore.TestUtilities;
-using Xunit.Abstractions;
+using Xunit;
 
 namespace Microsoft.EntityFrameworkCore.Types;
 
 public class DuckDBDoubleTypeTest : RelationalTypeTestBase<double, DuckDBDoubleTypeTest.DoubleTypeFixture>
 {
     public DuckDBDoubleTypeTest(DoubleTypeFixture fixture, ITestOutputHelper testOutputHelper)
-        : base(fixture)
+        : base(fixture, testOutputHelper)
     {
         Fixture.TestSqlLoggerFactory.Clear();
         Fixture.TestSqlLoggerFactory.SetTestOutputHelper(testOutputHelper);

@@ -1,12 +1,12 @@
 ﻿using Microsoft.EntityFrameworkCore.TestUtilities;
-using Xunit.Abstractions;
+using Xunit;
 
 namespace Microsoft.EntityFrameworkCore.Types;
 
 public class DuckDBInt16TypeTest : RelationalTypeTestBase<short, DuckDBInt16TypeTest.ShortTypeFixture>
 {
     public DuckDBInt16TypeTest(ShortTypeFixture fixture, ITestOutputHelper testOutputHelper)
-        : base(fixture)
+        : base(fixture, testOutputHelper)
     {
         Fixture.TestSqlLoggerFactory.Clear();
         Fixture.TestSqlLoggerFactory.SetTestOutputHelper(testOutputHelper);

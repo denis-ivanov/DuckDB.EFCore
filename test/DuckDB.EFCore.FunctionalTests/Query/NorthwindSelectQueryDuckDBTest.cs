@@ -18,7 +18,8 @@ public class NorthwindSelectQueryDuckDBTest : NorthwindSelectQueryRelationalTest
         await base.Client_projection_with_string_initialization_with_scalar_subquery(async);
     }
 
-    [ConditionalTheory(Skip = DuckDBSkipReasons.Tbd)]
+    [Theory(Skip = DuckDBSkipReasons.Tbd)]
+    [MemberData(nameof(IsAsyncData))]
     public override Task Correlated_collection_after_distinct_with_complex_projection_not_containing_original_identifier(bool async)
     {
         return base.Correlated_collection_after_distinct_with_complex_projection_not_containing_original_identifier(async);
@@ -48,7 +49,8 @@ public class NorthwindSelectQueryDuckDBTest : NorthwindSelectQueryRelationalTest
         await base.Projection_when_arithmetic_expression_precedence(async);
     }
 
-    [ConditionalTheory(Skip = DuckDBSkipReasons.Tbd)]
+    [Theory(Skip = DuckDBSkipReasons.Tbd)]
+    [MemberData(nameof(IsAsyncData))]
     public override Task Reverse_in_projection_subquery(bool async)
     {
         return base.Reverse_in_projection_subquery(async);

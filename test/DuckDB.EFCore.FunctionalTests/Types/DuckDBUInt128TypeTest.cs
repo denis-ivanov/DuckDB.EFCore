@@ -1,12 +1,12 @@
 ﻿using Microsoft.EntityFrameworkCore.TestUtilities;
-using Xunit.Abstractions;
+using Xunit;
 
 namespace Microsoft.EntityFrameworkCore.Types;
 
 public class DuckDBUInt128TypeTest : RelationalTypeTestBase<UInt128, DuckDBUInt128TypeTest.UInt128TypeFixture>
 {
     public DuckDBUInt128TypeTest(UInt128TypeFixture fixture, ITestOutputHelper testOutputHelper)
-        : base(fixture)
+        : base(fixture, testOutputHelper)
     {
         Fixture.TestSqlLoggerFactory.Clear();
         Fixture.TestSqlLoggerFactory.SetTestOutputHelper(testOutputHelper);

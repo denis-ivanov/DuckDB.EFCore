@@ -1,18 +1,18 @@
 ﻿using Microsoft.EntityFrameworkCore.TestUtilities;
 using Xunit;
-using Xunit.Abstractions;
 
 namespace Microsoft.EntityFrameworkCore.Types;
 
 public class DuckDBDecimalTypeTest : RelationalTypeTestBase<decimal, DuckDBDecimalTypeTest.DecimalTypeFixture>
 {
-    public DuckDBDecimalTypeTest(DecimalTypeFixture fixture, ITestOutputHelper testOutputHelper) : base(fixture)
+    public DuckDBDecimalTypeTest(DecimalTypeFixture fixture, ITestOutputHelper testOutputHelper)
+        : base(fixture, testOutputHelper)
     {
         Fixture.TestSqlLoggerFactory.Clear();
         Fixture.TestSqlLoggerFactory.SetTestOutputHelper(testOutputHelper);
     }
 
-    [ConditionalFact(Skip = DuckDBSkipReasons.Tbd)]
+    [Fact(Skip = DuckDBSkipReasons.Tbd)]
     public override async Task ExecuteUpdate_within_json_to_parameter()
     {
         await base.ExecuteUpdate_within_json_to_parameter();
