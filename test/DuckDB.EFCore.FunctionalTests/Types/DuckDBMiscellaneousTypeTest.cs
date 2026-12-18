@@ -1,38 +1,17 @@
 ﻿using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.EntityFrameworkCore.TestUtilities;
 using Xunit;
+using Xunit.Abstractions;
 
 namespace Microsoft.EntityFrameworkCore.Types.Miscellaneous;
 
 public class BoolTypeTest : RelationalTypeTestBase<bool, BoolTypeTest.BoolTypeFixture>
 {
     public BoolTypeTest(BoolTypeFixture fixture, ITestOutputHelper testOutputHelper)
-        : base(fixture, testOutputHelper)
+        : base(fixture)
     {
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_another_json_property()
-    {
-        return base.ExecuteUpdate_within_json_to_another_json_property();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_constant()
-    {
-        return base.ExecuteUpdate_within_json_to_constant();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_nonjson_column()
-    {
-        return base.ExecuteUpdate_within_json_to_nonjson_column();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_parameter()
-    {
-        return base.ExecuteUpdate_within_json_to_parameter();
+        Fixture.TestSqlLoggerFactory.Clear();
+        Fixture.TestSqlLoggerFactory.SetTestOutputHelper(testOutputHelper);
     }
 
     public class BoolTypeFixture : RelationalTypeFixtureBase<bool>
@@ -47,32 +26,10 @@ public class BoolTypeTest : RelationalTypeTestBase<bool, BoolTypeTest.BoolTypeFi
 public class StringTypeTest : RelationalTypeTestBase<string, StringTypeTest.StringTypeFixture>
 {
     public StringTypeTest(StringTypeFixture fixture, ITestOutputHelper testOutputHelper)
-        : base(fixture, testOutputHelper)
+        : base(fixture)
     {
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_another_json_property()
-    {
-        return base.ExecuteUpdate_within_json_to_another_json_property();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_constant()
-    {
-        return base.ExecuteUpdate_within_json_to_constant();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_parameter()
-    {
-        return base.ExecuteUpdate_within_json_to_parameter();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_nonjson_column()
-    {
-        return base.ExecuteUpdate_within_json_to_nonjson_column();
+        Fixture.TestSqlLoggerFactory.Clear();
+        Fixture.TestSqlLoggerFactory.SetTestOutputHelper(testOutputHelper);
     }
 
     public class StringTypeFixture : RelationalTypeFixtureBase<string>
@@ -89,6 +46,8 @@ public class GuidTypeTest : RelationalTypeTestBase<Guid, GuidTypeTest.GuidTypeFi
     public GuidTypeTest(GuidTypeFixture fixture, ITestOutputHelper testOutputHelper)
         : base(fixture, testOutputHelper)
     {
+        Fixture.TestSqlLoggerFactory.Clear();
+        Fixture.TestSqlLoggerFactory.SetTestOutputHelper(testOutputHelper);
     }
 
     [Fact(Skip = DuckDBSkipReasons.Tbd)]
@@ -98,24 +57,6 @@ public class GuidTypeTest : RelationalTypeTestBase<Guid, GuidTypeTest.GuidTypeFi
         Assert.Equal(RelationalStrings.ExecuteUpdateCannotSetJsonPropertyToNonJsonColumn, exception.Message);
     }
 
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_another_json_property()
-    {
-        return base.ExecuteUpdate_within_json_to_another_json_property();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_constant()
-    {
-        return base.ExecuteUpdate_within_json_to_constant();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_parameter()
-    {
-        return base.ExecuteUpdate_within_json_to_parameter();
-    }
-    
     public class GuidTypeFixture : RelationalTypeFixtureBase<Guid>
     {
         public override Guid Value { get; } = new("8f7331d6-cde9-44fb-8611-81fff686f280");
@@ -130,6 +71,8 @@ public class ByteArrayTypeTest : RelationalTypeTestBase<byte[], ByteArrayTypeTes
     public ByteArrayTypeTest(ByteArrayTypeFixture fixture, ITestOutputHelper testOutputHelper)
         : base(fixture, testOutputHelper)
     {
+        Fixture.TestSqlLoggerFactory.Clear();
+        Fixture.TestSqlLoggerFactory.SetTestOutputHelper(testOutputHelper);
     }
 
     [Fact(Skip = DuckDBSkipReasons.Tbd)]
@@ -142,54 +85,6 @@ public class ByteArrayTypeTest : RelationalTypeTestBase<byte[], ByteArrayTypeTes
     public override Task Query_property_within_json()
     {
         return base.Query_property_within_json();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_another_json_property()
-    {
-        return base.ExecuteUpdate_within_json_to_another_json_property();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_constant()
-    {
-        return base.ExecuteUpdate_within_json_to_constant();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_parameter()
-    {
-        return base.ExecuteUpdate_within_json_to_parameter();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task SaveChanges_within_json()
-    {
-        return base.SaveChanges_within_json();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override async Task SaveChanges()
-    {
-        await base.SaveChanges();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override async Task Equality_in_query_with_constant()
-    {
-        await base.Equality_in_query_with_constant();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override async Task Equality_in_query_with_parameter()
-    {
-        await base.Equality_in_query_with_parameter();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override async Task Primitive_collection_in_query()
-    {
-        await base.Primitive_collection_in_query();
     }
 
     public class ByteArrayTypeFixture : RelationalTypeFixtureBase<byte[]>

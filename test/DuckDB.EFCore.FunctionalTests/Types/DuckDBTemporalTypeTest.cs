@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.EntityFrameworkCore.TestUtilities;
 using Xunit;
+using Xunit.Abstractions;
 
 namespace Microsoft.EntityFrameworkCore.Types.Temporal;
 
@@ -9,6 +10,8 @@ public class DateTimeTypeTest : RelationalTypeTestBase<DateTime, DateTimeTypeTes
     public DateTimeTypeTest(DateTimeTypeFixture fixture, ITestOutputHelper testOutputHelper)
         : base(fixture, testOutputHelper)
     {
+        Fixture.TestSqlLoggerFactory.Clear();
+        Fixture.TestSqlLoggerFactory.SetTestOutputHelper(testOutputHelper);
     }
 
     [Fact(Skip = DuckDBSkipReasons.Tbd)]
@@ -16,24 +19,6 @@ public class DateTimeTypeTest : RelationalTypeTestBase<DateTime, DateTimeTypeTes
     {
         var exception = await Assert.ThrowsAsync<InvalidOperationException>(() => base.ExecuteUpdate_within_json_to_nonjson_column());
         Assert.Equal(RelationalStrings.ExecuteUpdateCannotSetJsonPropertyToNonJsonColumn, exception.Message);
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_another_json_property()
-    {
-        return base.ExecuteUpdate_within_json_to_another_json_property();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_constant()
-    {
-        return base.ExecuteUpdate_within_json_to_constant();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_parameter()
-    {
-        return base.ExecuteUpdate_within_json_to_parameter();
     }
 
     public class DateTimeTypeFixture : RelationalTypeFixtureBase<DateTime>
@@ -50,6 +35,8 @@ public class DateTimeOffsetTypeTest : RelationalTypeTestBase<DateTimeOffset, Dat
     public DateTimeOffsetTypeTest(DateTimeOffsetTypeFixture fixture, ITestOutputHelper testOutputHelper)
         : base(fixture, testOutputHelper)
     {
+        Fixture.TestSqlLoggerFactory.Clear();
+        Fixture.TestSqlLoggerFactory.SetTestOutputHelper(testOutputHelper);
     }
 
     [Fact(Skip = DuckDBSkipReasons.Tbd)]
@@ -57,24 +44,6 @@ public class DateTimeOffsetTypeTest : RelationalTypeTestBase<DateTimeOffset, Dat
     {
         var exception = await Assert.ThrowsAsync<InvalidOperationException>(() => base.ExecuteUpdate_within_json_to_nonjson_column());
         Assert.Equal(RelationalStrings.ExecuteUpdateCannotSetJsonPropertyToNonJsonColumn, exception.Message);
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_another_json_property()
-    {
-        return base.ExecuteUpdate_within_json_to_another_json_property();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_constant()
-    {
-        return base.ExecuteUpdate_within_json_to_constant();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_parameter()
-    {
-        return base.ExecuteUpdate_within_json_to_parameter();
     }
 
     public class DateTimeOffsetTypeFixture : RelationalTypeFixtureBase<DateTimeOffset>
@@ -89,26 +58,10 @@ public class DateTimeOffsetTypeTest : RelationalTypeTestBase<DateTimeOffset, Dat
 public class DateOnlyTypeTest : RelationalTypeTestBase<DateOnly, DateOnlyTypeTest.DateTypeFixture>
 {
     public DateOnlyTypeTest(DateTypeFixture fixture, ITestOutputHelper testOutputHelper)
-        : base(fixture, testOutputHelper)
+        : base(fixture)
     {
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_another_json_property()
-    {
-        return base.ExecuteUpdate_within_json_to_another_json_property();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_constant()
-    {
-        return base.ExecuteUpdate_within_json_to_constant();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_parameter()
-    {
-        return base.ExecuteUpdate_within_json_to_parameter();
+        Fixture.TestSqlLoggerFactory.Clear();
+        Fixture.TestSqlLoggerFactory.SetTestOutputHelper(testOutputHelper);
     }
 
     [Fact(Skip = DuckDBSkipReasons.Tbd)]
@@ -131,12 +84,8 @@ public class TimeOnlyTypeTest : RelationalTypeTestBase<TimeOnly, TimeOnlyTypeTes
     public TimeOnlyTypeTest(TimeTypeFixture fixture, ITestOutputHelper testOutputHelper)
         : base(fixture, testOutputHelper)
     {
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task Query_property_within_json()
-    {
-        return base.Query_property_within_json();
+        Fixture.TestSqlLoggerFactory.Clear();
+        Fixture.TestSqlLoggerFactory.SetTestOutputHelper(testOutputHelper);
     }
 
     [Fact(Skip = DuckDBSkipReasons.Tbd)]
@@ -144,24 +93,6 @@ public class TimeOnlyTypeTest : RelationalTypeTestBase<TimeOnly, TimeOnlyTypeTes
     {
         var exception = await Assert.ThrowsAsync<InvalidOperationException>(() => base.ExecuteUpdate_within_json_to_nonjson_column());
         Assert.Equal(RelationalStrings.ExecuteUpdateCannotSetJsonPropertyToNonJsonColumn, exception.Message);
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_another_json_property()
-    {
-        return base.ExecuteUpdate_within_json_to_another_json_property();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_constant()
-    {
-        return base.ExecuteUpdate_within_json_to_constant();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_parameter()
-    {
-        return base.ExecuteUpdate_within_json_to_parameter();
     }
 
     public class TimeTypeFixture : RelationalTypeFixtureBase<TimeOnly>
@@ -185,24 +116,6 @@ public class TimeSpanTypeTest : RelationalTypeTestBase<TimeSpan, TimeSpanTypeTes
     {
         var exception = await Assert.ThrowsAsync<InvalidOperationException>(() => base.ExecuteUpdate_within_json_to_nonjson_column());
         Assert.Equal(RelationalStrings.ExecuteUpdateCannotSetJsonPropertyToNonJsonColumn, exception.Message);
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_another_json_property()
-    {
-        return base.ExecuteUpdate_within_json_to_another_json_property();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_constant()
-    {
-        return base.ExecuteUpdate_within_json_to_constant();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_parameter()
-    {
-        return base.ExecuteUpdate_within_json_to_parameter();
     }
 
     public class TimeSpanTypeFixture : RelationalTypeFixtureBase<TimeSpan>

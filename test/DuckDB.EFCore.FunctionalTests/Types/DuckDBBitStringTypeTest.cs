@@ -11,30 +11,6 @@ public class DuckDBBitStringTypeTest : RelationalTypeTestBase<BitArray, DuckDBBi
     {
     }
 
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_another_json_property()
-    {
-        return base.ExecuteUpdate_within_json_to_another_json_property();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_constant()
-    {
-        return base.ExecuteUpdate_within_json_to_constant();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_nonjson_column()
-    {
-        return base.ExecuteUpdate_within_json_to_nonjson_column();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override Task ExecuteUpdate_within_json_to_parameter()
-    {
-        return base.ExecuteUpdate_within_json_to_parameter();
-    }
-
     [Fact]
     public void Bit_columns_are_created_with_BIT_store_type()
     {
