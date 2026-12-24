@@ -221,7 +221,7 @@ public class DuckDBQuerySqlGenerator : QuerySqlGenerator
     /// <inheritdoc />
     protected override Expression VisitCrossApply(CrossApplyExpression crossApplyExpression)
     {
-        Sql.Append("CROSS JOIN LATERAL ");
+        Sql.Append(crossApplyExpression.Table is TableExpression ? "CROSS JOIN " : "CROSS JOIN LATERAL ");
         Visit(crossApplyExpression.Table);
 
         return crossApplyExpression;
@@ -230,7 +230,7 @@ public class DuckDBQuerySqlGenerator : QuerySqlGenerator
     /// <inheritdoc />
     protected override Expression VisitOuterApply(OuterApplyExpression outerApplyExpression)
     {
-        Sql.Append("LEFT JOIN LATERAL ");
+        Sql.Append(outerApplyExpression.Table is TableExpression ? "LEFT JOIN " : "LEFT JOIN LATERAL ");
         Visit(outerApplyExpression.Table);
         Sql.Append(" ON true");
 
