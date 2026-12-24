@@ -10,10 +10,46 @@ public class AdHocMiscellaneousQueryDuckDBTest : AdHocMiscellaneousQueryRelation
     {
     }
 
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
+    [Fact]
     public override async Task Correlated_SelectMany_DefaultIfEmpty_whole_object()
     {
-        await base.Correlated_SelectMany_DefaultIfEmpty_whole_object();
+        var contextFactory = await InitializeNonSharedTest<Context30915>(seed: Seed30915);
+        await using var context = contextFactory.CreateDbContext();
+
+        var query = from s in context.Statuses
+            from countInfo in context.Requests
+                .Where(r => r.PickupStatusId == s.PickupStatusId)
+                .GroupBy(r => r.PickupStatusId, (k, els) => new { pickupStatusId = k, Count = els.Count() })
+                .DefaultIfEmpty()
+            orderby s.PickupStatusId
+            select new { s.PickupStatusId, countInfo };
+
+        var result = await query.ToListAsync(TestContext.Current.CancellationToken);
+
+        Assert.Equal(3, result.Count);
+        Assert.Equal(1, result[0].PickupStatusId);
+        Assert.NotNull(result[0].countInfo);
+        Assert.Equal(1, result[0].countInfo.pickupStatusId);
+        Assert.Equal(2, result[0].countInfo.Count);
+        Assert.Equal(2, result[1].PickupStatusId);
+        Assert.Null(result[1].countInfo);
+        Assert.Equal(3, result[2].PickupStatusId);
+        Assert.NotNull(result[2].countInfo);
+        Assert.Equal(3, result[2].countInfo.pickupStatusId);
+        Assert.Equal(1, result[2].countInfo.Count);
+
+        AssertSql(
+            """
+            SELECT s."PickupStatusId", r0."pickupStatusId", r0."Count", r0.marker
+            FROM "Statuses" AS s
+            LEFT JOIN LATERAL (
+                SELECT r."PickupStatusId" AS "pickupStatusId", COUNT(*) AS "Count", 1 AS marker
+                FROM "Requests" AS r
+                WHERE r."PickupStatusId" = s."PickupStatusId"
+                GROUP BY r."PickupStatusId"
+            ) AS r0 ON true
+            ORDER BY s."PickupStatusId" NULLS FIRST
+            """);
     }
 
     protected override DbContextOptionsBuilder SetParameterizedCollectionMode(
