@@ -70,10 +70,10 @@ public class AdHocMiscellaneousQueryDuckDBTest : AdHocMiscellaneousQueryRelation
             """);
     }
 
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
+    // Unlike the other providers, DuckDB.EFCore does actually support mapping JsonElement
     public override Task Mapping_JsonElement_property_throws_a_meaningful_exception()
     {
-        return base.Mapping_JsonElement_property_throws_a_meaningful_exception();
+        return Task.CompletedTask;
     }
 
     protected override async Task Seed30915(Context30915 context)
