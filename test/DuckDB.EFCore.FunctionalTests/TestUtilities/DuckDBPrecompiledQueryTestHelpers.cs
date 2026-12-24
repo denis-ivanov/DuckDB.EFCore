@@ -1,4 +1,5 @@
-﻿using DuckDB.EFCore.Infrastructure.Internal;
+﻿using DuckDB.NET.Data;
+using DuckDB.EFCore.Infrastructure.Internal;
 using Microsoft.CodeAnalysis;
 using System.Reflection;
 
@@ -11,6 +12,7 @@ public class DuckDBPrecompiledQueryTestHelpers : PrecompiledQueryTestHelpers
     protected override IEnumerable<MetadataReference> BuildProviderMetadataReferences()
     {
         yield return MetadataReference.CreateFromFile(typeof(DuckDBOptionsExtension).Assembly.Location);
+        yield return MetadataReference.CreateFromFile(typeof(DuckDBConnection).Assembly.Location);
         yield return MetadataReference.CreateFromFile(Assembly.GetExecutingAssembly().Location);
     }
 }
