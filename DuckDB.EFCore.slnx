@@ -10,6 +10,7 @@
     <File Path="README.md" />
   </Folder>
   <Folder Name="/src/">
+    <Project Path="src/DuckDB.EFCore.NodaTime/DuckDB.EFCore.NodaTime.csproj" />
     <Project Path="src/DuckDB.EFCore.NTS/DuckDB.EFCore.NTS.csproj" />
     <Project Path="src/DuckDB.EFCore/DuckDB.EFCore.csproj" />
   </Folder>

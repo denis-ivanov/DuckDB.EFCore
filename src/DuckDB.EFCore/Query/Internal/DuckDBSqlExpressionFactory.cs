@@ -99,6 +99,38 @@ public class DuckDBSqlExpressionFactory : SqlExpressionFactory
     ///     any release. You should only use it directly in your code with extreme caution and knowing that
     ///     doing so can result in application failures when updating to a new Entity Framework Core release.
     /// </summary>
+    public virtual SqlExpression DayOfYear(SqlExpression expression)
+    {
+        return Function(
+            name: "dayofyear",
+            arguments: [expression],
+            argumentsPropagateNullability: [true],
+            nullable: true,
+            returnType: typeof(int));
+    }
+    
+    /// <summary>
+    ///     This is an internal API that supports the Entity Framework Core infrastructure and not subject to
+    ///     the same compatibility standards as public APIs. It may be changed or removed without notice in
+    ///     any release. You should only use it directly in your code with extreme caution and knowing that
+    ///     doing so can result in application failures when updating to a new Entity Framework Core release.
+    /// </summary>
+    public virtual SqlExpression DayOfWeek(SqlExpression expression)
+    {
+        return Function(
+            name: "dayofweek",
+            arguments: [expression],
+            argumentsPropagateNullability: [true],
+            nullable: true,
+            returnType: typeof(int));
+    }
+    
+    /// <summary>
+    ///     This is an internal API that supports the Entity Framework Core infrastructure and not subject to
+    ///     the same compatibility standards as public APIs. It may be changed or removed without notice in
+    ///     any release. You should only use it directly in your code with extreme caution and knowing that
+    ///     doing so can result in application failures when updating to a new Entity Framework Core release.
+    /// </summary>
     public virtual SqlExpression Hour(SqlExpression expression)
     {
         return Function(
@@ -180,46 +212,15 @@ public class DuckDBSqlExpressionFactory : SqlExpressionFactory
     ///     any release. You should only use it directly in your code with extreme caution and knowing that
     ///     doing so can result in application failures when updating to a new Entity Framework Core release.
     /// </summary>
-    public virtual SqlExpression AddYears(SqlExpression timestamp, SqlExpression years, Type returnType)
+    public virtual SqlExpression DateAdd(SqlExpression date, SqlExpression interval)
     {
         return Function(
             name: "date_add",
-            arguments: [timestamp, ToYears(years)],
+            arguments: [date, interval],
             argumentsPropagateNullability: [true, true],
             nullable: true,
-            returnType: returnType);
-    }
-
-    /// <summary>
-    ///     This is an internal API that supports the Entity Framework Core infrastructure and not subject to
-    ///     the same compatibility standards as public APIs. It may be changed or removed without notice in
-    ///     any release. You should only use it directly in your code with extreme caution and knowing that
-    ///     doing so can result in application failures when updating to a new Entity Framework Core release.
-    /// </summary>
-    public virtual SqlExpression AddMonths(SqlExpression timestamp, SqlExpression months, Type returnType)
-    {
-        return Function(
-            name: "date_add",
-            arguments: [timestamp, ToMonths(months)],
-            argumentsPropagateNullability: [true, true],
-            nullable: true,
-            returnType: returnType);
-    }
-
-    /// <summary>
-    ///     This is an internal API that supports the Entity Framework Core infrastructure and not subject to
-    ///     the same compatibility standards as public APIs. It may be changed or removed without notice in
-    ///     any release. You should only use it directly in your code with extreme caution and knowing that
-    ///     doing so can result in application failures when updating to a new Entity Framework Core release.
-    /// </summary>
-    public virtual SqlExpression AddDays(SqlExpression timestamp, SqlExpression days, Type returnType)
-    {
-        return Function(
-            name: "date_add",
-            arguments: [timestamp, ToDays(days)],
-            argumentsPropagateNullability: [true, true],
-            nullable: true,
-            returnType: returnType);
+            returnType: date.Type,
+            typeMapping: ExpressionExtensions.InferTypeMapping(date, interval));
     }
 
     /// <summary>
@@ -260,6 +261,22 @@ public class DuckDBSqlExpressionFactory : SqlExpressionFactory
     ///     any release. You should only use it directly in your code with extreme caution and knowing that
     ///     doing so can result in application failures when updating to a new Entity Framework Core release.
     /// </summary>
+    public virtual SqlExpression ToWeeks(SqlExpression months)
+    {
+        return Function(
+            name: "to_weeks",
+            arguments: [months],
+            argumentsPropagateNullability: [true],
+            nullable: true,
+            returnType: typeof(TimeSpan));
+    }
+    
+    /// <summary>
+    ///     This is an internal API that supports the Entity Framework Core infrastructure and not subject to
+    ///     the same compatibility standards as public APIs. It may be changed or removed without notice in
+    ///     any release. You should only use it directly in your code with extreme caution and knowing that
+    ///     doing so can result in application failures when updating to a new Entity Framework Core release.
+    /// </summary>
     public virtual SqlExpression ToDays(SqlExpression days)
     {
         return Function(
@@ -270,6 +287,70 @@ public class DuckDBSqlExpressionFactory : SqlExpressionFactory
             returnType: typeof(TimeSpan));
     }
 
+    /// <summary>
+    ///     This is an internal API that supports the Entity Framework Core infrastructure and not subject to
+    ///     the same compatibility standards as public APIs. It may be changed or removed without notice in
+    ///     any release. You should only use it directly in your code with extreme caution and knowing that
+    ///     doing so can result in application failures when updating to a new Entity Framework Core release.
+    /// </summary>
+    public virtual SqlExpression ToHours(SqlExpression days)
+    {
+        return Function(
+            name: "to_hours",
+            arguments: [days],
+            argumentsPropagateNullability: [true],
+            nullable: true,
+            returnType: typeof(TimeSpan));
+    }
+    
+    /// <summary>
+    ///     This is an internal API that supports the Entity Framework Core infrastructure and not subject to
+    ///     the same compatibility standards as public APIs. It may be changed or removed without notice in
+    ///     any release. You should only use it directly in your code with extreme caution and knowing that
+    ///     doing so can result in application failures when updating to a new Entity Framework Core release.
+    /// </summary>
+    public virtual SqlExpression ToMinutes(SqlExpression days)
+    {
+        return Function(
+            name: "to_minutes",
+            arguments: [days],
+            argumentsPropagateNullability: [true],
+            nullable: true,
+            returnType: typeof(TimeSpan));
+    }
+    
+    /// <summary>
+    ///     This is an internal API that supports the Entity Framework Core infrastructure and not subject to
+    ///     the same compatibility standards as public APIs. It may be changed or removed without notice in
+    ///     any release. You should only use it directly in your code with extreme caution and knowing that
+    ///     doing so can result in application failures when updating to a new Entity Framework Core release.
+    /// </summary>
+    public virtual SqlExpression ToSeconds(SqlExpression days)
+    {
+        return Function(
+            name: "to_seconds",
+            arguments: [days],
+            argumentsPropagateNullability: [true],
+            nullable: true,
+            returnType: typeof(TimeSpan));
+    }
+    
+    /// <summary>
+    ///     This is an internal API that supports the Entity Framework Core infrastructure and not subject to
+    ///     the same compatibility standards as public APIs. It may be changed or removed without notice in
+    ///     any release. You should only use it directly in your code with extreme caution and knowing that
+    ///     doing so can result in application failures when updating to a new Entity Framework Core release.
+    /// </summary>
+    public virtual SqlExpression ToMilliseconds(SqlExpression days)
+    {
+        return Function(
+            name: "to_milliseconds",
+            arguments: [days],
+            argumentsPropagateNullability: [true],
+            nullable: true,
+            returnType: typeof(TimeSpan));
+    }
+    
     /// <summary>
     ///     This is an internal API that supports the Entity Framework Core infrastructure and not subject to
     ///     the same compatibility standards as public APIs. It may be changed or removed without notice in

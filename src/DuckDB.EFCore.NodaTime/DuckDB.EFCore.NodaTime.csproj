@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+      <TargetFramework>net11.0</TargetFramework>
+      <ImplicitUsings>enable</ImplicitUsings>
+      <PackageVersion>2.0.1</PackageVersion>
+      <FileVersion>2.0.1</FileVersion>
+      <Version>2.0.1</Version>
+      <Nullable>enable</Nullable>
+      <Authors>Denis Ivanov</Authors>
+      <Description>NodaTime plugin for DuckDB.EFCore</Description>
+      <PackageTags>DuckDB; Entity Framework Core; EF Core; NodaTime</PackageTags>
+      <PackageIcon>DuckDB_icon-lightmode.png</PackageIcon>
+      <PackageLicenseExpression>MIT</PackageLicenseExpression>
+      <PackageReadmeFile>README.md</PackageReadmeFile>
+      <RepositoryUrl>https://github.com/denis-ivanov/DuckDB.EFCore</RepositoryUrl>
+      <RepositoryType>git</RepositoryType>
+      <NoWarn>$(NoWarn);EF1001;EF9100</NoWarn>
+      <IsPackable>true</IsPackable>
+      <PackageReleaseNotes>
+          Release notes: https://github.com/denis-ivanov/DuckDB.EFCore/releases/tag/v2.0.1
+      </PackageReleaseNotes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NodaTime" Version="3.3.7" />
+    <PackageReference Include="NodaTime.Serialization.SystemTextJson" Version="1.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DuckDB.EFCore\DuckDB.EFCore.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\DuckDB_icon-lightmode.png" Pack="true" PackagePath="" />
+    <None Include="..\..\LICENSE" Pack="true" PackagePath="" />
+    <None Include="README.md" Pack="true" PackagePath="" />
+  </ItemGroup>
+
+</Project>

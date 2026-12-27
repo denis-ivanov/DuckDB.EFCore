@@ -39,10 +39,10 @@ public class DuckDBDateTimeMemberTranslator : IMemberTranslator
     ///     any release. You should only use it directly in your code with extreme caution and knowing that
     ///     doing so can result in application failures when updating to a new Entity Framework Core release.
     /// </summary>
-    public DuckDBDateTimeMemberTranslator(ISqlExpressionFactory sqlExpressionFactory, IRelationalTypeMappingSource typeMappingSource)
+    public DuckDBDateTimeMemberTranslator(DuckDBSqlExpressionFactory sqlExpressionFactory, IRelationalTypeMappingSource typeMappingSource)
     {
         _typeMappingSource = (DuckDBTypeMappingSource)typeMappingSource;
-        _sqlExpressionFactory = (DuckDBSqlExpressionFactory)sqlExpressionFactory;
+        _sqlExpressionFactory = sqlExpressionFactory;
     }
 
     /// <summary>
@@ -137,13 +137,7 @@ public class DuckDBDateTimeMemberTranslator : IMemberTranslator
 
         if (member == DayOfYear && instance is not null)
         {
-            return _sqlExpressionFactory.Function(
-                name: "dayofyear",
-                arguments: [instance],
-                nullable: false,
-                argumentsPropagateNullability: [true],
-                returnType: typeof(int),
-                typeMapping: _typeMappingSource.FindMapping(typeof(int)));
+            return _sqlExpressionFactory.DayOfYear(instance);
         }
 
         return null;
