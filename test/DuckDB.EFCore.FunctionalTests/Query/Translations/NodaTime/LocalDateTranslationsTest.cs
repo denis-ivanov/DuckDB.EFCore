@@ -12,94 +12,182 @@ public class LocalDateTranslationsTest : QueryTestBase<NodaTimeTranslationFixtur
         Fixture.TestSqlLoggerFactory.SetTestOutputHelper(testOutputHelper);
     }
 
-    [Fact]
-    public async Task Year()
+    [Theory]
+    [MemberData(nameof(IsAsyncData))]
+    public async Task Year(bool async)
     {
-        await using var context = Fixture.CreateContext();
-        await NodaTimeTranslationTestHelpers.AssertTranslatedQuery(context.Values.Where(value => value.Date.Year == 2024), "year(");
+        await AssertQuery(async, ss => ss.Set<NodaTimeTranslationValue>()
+            .Where(value => value.Date.Year == 2024)
+            .Select(value => value.Id));
+
+        AssertSql(
+            """
+            SELECT n."Id"
+            FROM "NodaTimeTranslations" AS n
+            WHERE year(n."Date") = 2024
+            """);
     }
 
-    [Fact]
-    public async Task Month()
+    [Theory]
+    [MemberData(nameof(IsAsyncData))]
+    public async Task Month(bool async)
     {
-        await using var context = Fixture.CreateContext();
-        await NodaTimeTranslationTestHelpers.AssertTranslatedQuery(context.Values.Where(value => value.Date.Month == 1), "month(");
+        await AssertQuery(async, ss => ss.Set<NodaTimeTranslationValue>()
+            .Where(value => value.Date.Month == 1)
+            .Select(value => value.Id));
+
+        AssertSql(
+            """
+            SELECT n."Id"
+            FROM "NodaTimeTranslations" AS n
+            WHERE month(n."Date") = 1
+            """);
     }
 
-    [Fact]
-    public async Task Day()
+    [Theory]
+    [MemberData(nameof(IsAsyncData))]
+    public async Task Day(bool async)
     {
-        await using var context = Fixture.CreateContext();
-        await NodaTimeTranslationTestHelpers.AssertTranslatedQuery(context.Values.Where(value => value.Date.Day == 2), "day(");
+        await AssertQuery(async, ss => ss.Set<NodaTimeTranslationValue>()
+            .Where(value => value.Date.Day == 2)
+            .Select(value => value.Id));
+
+        AssertSql(
+            """
+            SELECT n."Id"
+            FROM "NodaTimeTranslations" AS n
+            WHERE day(n."Date") = 2
+            """);
     }
 
-    [Fact]
-    public async Task DayOfYear()
+    [Theory]
+    [MemberData(nameof(IsAsyncData))]
+    public async Task DayOfYear(bool async)
     {
-        await using var context = Fixture.CreateContext();
-        await NodaTimeTranslationTestHelpers.AssertTranslatedQuery(context.Values.Where(value => value.Date.DayOfYear == 2), "dayofyear(");
+        await AssertQuery(async, ss => ss.Set<NodaTimeTranslationValue>()
+            .Where(value => value.Date.DayOfYear == 2)
+            .Select(value => value.Id));
+
+        AssertSql(
+            """
+            SELECT n."Id"
+            FROM "NodaTimeTranslations" AS n
+            WHERE dayofyear(n."Date") = 2
+            """);
     }
 
-    [Fact]
-    public async Task DayOfWeek()
+    [Theory]
+    [MemberData(nameof(IsAsyncData))]
+    public async Task DayOfWeek(bool async)
     {
-        await using var context = Fixture.CreateContext();
-        await NodaTimeTranslationTestHelpers.AssertTranslatedQuery(
-            context.Values.Where(value => value.Date.DayOfWeek == IsoDayOfWeek.Tuesday),
-            "dayofweek(");
+        await AssertQuery(async, ss => ss.Set<NodaTimeTranslationValue>()
+            .Where(value => value.Date.DayOfWeek == IsoDayOfWeek.Tuesday)
+            .Select(value => value.Id));
+
+        AssertSql(
+            """
+            SELECT n."Id"
+            FROM "NodaTimeTranslations" AS n
+            WHERE dayofweek(n."Date") = 2
+            """);
     }
 
-    [Fact]
-    public async Task PlusDays()
+    [Theory]
+    [MemberData(nameof(IsAsyncData))]
+    public async Task PlusDays(bool async)
     {
-        await using var context = Fixture.CreateContext();
-        await NodaTimeTranslationTestHelpers.AssertTranslatedQuery(
-            context.Values.Where(value => value.Date.PlusDays(1) == new LocalDate(2024, 1, 3)),
-            "to_days(");
+        await AssertQuery(async, ss => ss.Set<NodaTimeTranslationValue>()
+            .Where(value => value.Date.PlusDays(1) == new LocalDate(2024, 1, 3))
+            .Select(value => value.Id));
+
+        AssertSql(
+            """
+            SELECT n."Id"
+            FROM "NodaTimeTranslations" AS n
+            WHERE date_add(n."Date", to_days(1)) = DATE '2024-01-03'
+            """);
     }
 
-    [Fact]
-    public async Task PlusYears()
+    [Theory]
+    [MemberData(nameof(IsAsyncData))]
+    public async Task PlusYears(bool async)
     {
-        await using var context = Fixture.CreateContext();
-        await NodaTimeTranslationTestHelpers.AssertTranslatedQuery(
-            context.Values.Where(value => value.Date.PlusYears(1) == new LocalDate(2025, 1, 2)),
-            "to_years(");
+        await AssertQuery(async, ss => ss.Set<NodaTimeTranslationValue>()
+            .Where(value => value.Date.PlusYears(1) == new LocalDate(2025, 1, 2))
+            .Select(value => value.Id));
+
+        AssertSql(
+            """
+            SELECT n."Id"
+            FROM "NodaTimeTranslations" AS n
+            WHERE date_add(n."Date", to_years(1)) = DATE '2025-01-02'
+            """);
     }
 
-    [Fact]
-    public async Task PlusMonths()
+    [Theory]
+    [MemberData(nameof(IsAsyncData))]
+    public async Task PlusMonths(bool async)
     {
-        await using var context = Fixture.CreateContext();
-        await NodaTimeTranslationTestHelpers.AssertTranslatedQuery(
-            context.Values.Where(value => value.Date.PlusMonths(1) == new LocalDate(2024, 2, 2)),
-            "to_months(");
+        await AssertQuery(async, ss => ss.Set<NodaTimeTranslationValue>()
+            .Where(value => value.Date.PlusMonths(1) == new LocalDate(2024, 2, 2))
+            .Select(value => value.Id));
+
+        AssertSql(
+            """
+            SELECT n."Id"
+            FROM "NodaTimeTranslations" AS n
+            WHERE date_add(n."Date", to_months(1)) = DATE '2024-02-02'
+            """);
     }
 
-    [Fact]
-    public async Task MinusMonths()
+    [Theory]
+    [MemberData(nameof(IsAsyncData))]
+    public async Task MinusMonths(bool async)
     {
-        await using var context = Fixture.CreateContext();
-        await NodaTimeTranslationTestHelpers.AssertTranslatedQuery(
-            context.Values.Where(value => value.Date.Minus(Period.FromMonths(value.Id)) == new LocalDate(2023, 12, 2)),
-            "to_months(");
+        await AssertQuery(async, ss => ss.Set<NodaTimeTranslationValue>()
+            .Where(value => value.Date.Minus(Period.FromMonths(value.Id)) == new LocalDate(2023, 12, 2))
+            .Select(value => value.Id));
+
+        AssertSql(
+            """
+            SELECT n."Id"
+            FROM "NodaTimeTranslations" AS n
+            WHERE (n."Date" - to_months(n."Id")) = DATE '2023-12-02'
+            """);
     }
 
-    [Fact]
-    public async Task PlusWeeks()
+    [Theory]
+    [MemberData(nameof(IsAsyncData))]
+    public async Task PlusWeeks(bool async)
     {
-        await using var context = Fixture.CreateContext();
-        await NodaTimeTranslationTestHelpers.AssertTranslatedQuery(
-            context.Values.Where(value => value.Date.PlusWeeks(1) == new LocalDate(2024, 1, 9)),
-            "to_weeks(");
+        await AssertQuery(async, ss => ss.Set<NodaTimeTranslationValue>()
+            .Where(value => value.Date.PlusWeeks(1) == new LocalDate(2024, 1, 9))
+            .Select(value => value.Id));
+
+        AssertSql(
+            """
+            SELECT n."Id"
+            FROM "NodaTimeTranslations" AS n
+            WHERE date_add(n."Date", to_weeks(1)) = DATE '2024-01-09'
+            """);
     }
 
-    [Fact]
-    public async Task PlusPeriod()
+    [Theory]
+    [MemberData(nameof(IsAsyncData))]
+    public async Task PlusPeriod(bool async)
     {
-        await using var context = Fixture.CreateContext();
-        await NodaTimeTranslationTestHelpers.AssertTranslatedQuery(
-            context.Values.Where(value => value.Date.Plus(Period.FromMonths(value.Id)) == new LocalDate(2024, 2, 2)),
-            "to_months(");
+        await AssertQuery(async, ss => ss.Set<NodaTimeTranslationValue>()
+            .Where(value => value.Date.Plus(Period.FromMonths(value.Id)) == new LocalDate(2024, 2, 2))
+            .Select(value => value.Id));
+
+        AssertSql(
+            """
+            SELECT n."Id"
+            FROM "NodaTimeTranslations" AS n
+            WHERE date_add(n."Date", to_months(n."Id")) = DATE '2024-02-02'
+            """);
     }
+
+    private void AssertSql(params string[] expected)
+        => Fixture.TestSqlLoggerFactory.AssertBaseline(expected);
 }

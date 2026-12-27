@@ -11,25 +11,54 @@ public class OffsetTimeTranslationsTest : QueryTestBase<NodaTimeTranslationFixtu
         Fixture.TestSqlLoggerFactory.SetTestOutputHelper(testOutputHelper);
     }
 
-    [Fact]
-    public async Task Hour()
+    [Theory]
+    [MemberData(nameof(IsAsyncData))]
+    public async Task Hour(bool async)
     {
-        await using var context = Fixture.CreateContext();
-        await NodaTimeTranslationTestHelpers.AssertTranslatedQuery(context.Values.Where(value => value.OffsetTime.Hour == 13), "hour(");
+        await AssertQuery(async, ss => ss.Set<NodaTimeTranslationValue>()
+            .Where(value => value.OffsetTime.Hour == 13)
+            .Select(value => value.Id));
+
+        AssertSql(
+            """
+            SELECT n."Id"
+            FROM "NodaTimeTranslations" AS n
+            WHERE hour(n."OffsetTime") = 13
+            """);
     }
 
-    [Fact]
-    public async Task Minute()
+    [Theory]
+    [MemberData(nameof(IsAsyncData))]
+    public async Task Minute(bool async)
     {
-        await using var context = Fixture.CreateContext();
-        await NodaTimeTranslationTestHelpers.AssertTranslatedQuery(context.Values.Where(value => value.OffsetTime.Minute == 40), "minute(");
+        await AssertQuery(async, ss => ss.Set<NodaTimeTranslationValue>()
+            .Where(value => value.OffsetTime.Minute == 40)
+            .Select(value => value.Id));
+
+        AssertSql(
+            """
+            SELECT n."Id"
+            FROM "NodaTimeTranslations" AS n
+            WHERE minute(n."OffsetTime") = 40
+            """);
     }
 
-    [Fact]
-    public async Task Second()
+    [Theory]
+    [MemberData(nameof(IsAsyncData))]
+    public async Task Second(bool async)
     {
-        await using var context = Fixture.CreateContext();
-        await NodaTimeTranslationTestHelpers.AssertTranslatedQuery(context.Values.Where(value => value.OffsetTime.Second == 0), "second(");
+        await AssertQuery(async, ss => ss.Set<NodaTimeTranslationValue>()
+            .Where(value => value.OffsetTime.Second == 0)
+            .Select(value => value.Id));
+
+        AssertSql(
+            """
+            SELECT n."Id"
+            FROM "NodaTimeTranslations" AS n
+            WHERE second(n."OffsetTime") = 0
+            """);
     }
 
+    private void AssertSql(params string[] expected)
+        => Fixture.TestSqlLoggerFactory.AssertBaseline(expected);
 }
