@@ -12,78 +12,150 @@ public class LocalTimeTranslationsTest : QueryTestBase<NodaTimeTranslationFixtur
         Fixture.TestSqlLoggerFactory.SetTestOutputHelper(testOutputHelper);
     }
 
-    [Fact]
-    public async Task Hour()
+    [Theory]
+    [MemberData(nameof(IsAsyncData))]
+    public async Task Hour(bool async)
     {
-        await using var context = Fixture.CreateContext();
-        await NodaTimeTranslationTestHelpers.AssertTranslatedQuery(context.Values.Where(value => value.Time.Hour == 12), "hour(");
+        await AssertQuery(async, ss => ss.Set<NodaTimeTranslationValue>()
+            .Where(value => value.Time.Hour == 12)
+            .Select(value => value.Id));
+
+        AssertSql(
+            """
+            SELECT n."Id"
+            FROM "NodaTimeTranslations" AS n
+            WHERE hour(n."Time") = 12
+            """);
     }
 
-    [Fact]
-    public async Task Minute()
+    [Theory]
+    [MemberData(nameof(IsAsyncData))]
+    public async Task Minute(bool async)
     {
-        await using var context = Fixture.CreateContext();
-        await NodaTimeTranslationTestHelpers.AssertTranslatedQuery(context.Values.Where(value => value.Time.Minute == 30), "minute(");
+        await AssertQuery(async, ss => ss.Set<NodaTimeTranslationValue>()
+            .Where(value => value.Time.Minute == 30)
+            .Select(value => value.Id));
+
+        AssertSql(
+            """
+            SELECT n."Id"
+            FROM "NodaTimeTranslations" AS n
+            WHERE minute(n."Time") = 30
+            """);
     }
 
-    [Fact]
-    public async Task Second()
+    [Theory]
+    [MemberData(nameof(IsAsyncData))]
+    public async Task Second(bool async)
     {
-        await using var context = Fixture.CreateContext();
-        await NodaTimeTranslationTestHelpers.AssertTranslatedQuery(context.Values.Where(value => value.Time.Second == 45), "second(");
+        await AssertQuery(async, ss => ss.Set<NodaTimeTranslationValue>()
+            .Where(value => value.Time.Second == 45)
+            .Select(value => value.Id));
+
+        AssertSql(
+            """
+            SELECT n."Id"
+            FROM "NodaTimeTranslations" AS n
+            WHERE second(n."Time") = 45
+            """);
     }
 
-    [Fact]
-    public async Task PlusHours()
+    [Theory]
+    [MemberData(nameof(IsAsyncData))]
+    public async Task PlusHours(bool async)
     {
-        await using var context = Fixture.CreateContext();
-        await NodaTimeTranslationTestHelpers.AssertTranslatedQuery(
-            context.Values.Where(value => value.Time.PlusHours(1) == new LocalTime(13, 30, 45)),
-            "to_hours(");
+        await AssertQuery(async, ss => ss.Set<NodaTimeTranslationValue>()
+            .Where(value => value.Time.PlusHours(1) == new LocalTime(13, 30, 45))
+            .Select(value => value.Id));
+
+        AssertSql(
+            """
+            SELECT n."Id"
+            FROM "NodaTimeTranslations" AS n
+            WHERE date_add(n."Time", to_hours(1)) = TIME '13:30:45'
+            """);
     }
 
-    [Fact]
-    public async Task PlusMinutes()
+    [Theory]
+    [MemberData(nameof(IsAsyncData))]
+    public async Task PlusMinutes(bool async)
     {
-        await using var context = Fixture.CreateContext();
-        await NodaTimeTranslationTestHelpers.AssertTranslatedQuery(
-            context.Values.Where(value => value.Time.PlusMinutes(1) == new LocalTime(12, 31, 45)),
-            "to_minutes(");
+        await AssertQuery(async, ss => ss.Set<NodaTimeTranslationValue>()
+            .Where(value => value.Time.PlusMinutes(1) == new LocalTime(12, 31, 45))
+            .Select(value => value.Id));
+
+        AssertSql(
+            """
+            SELECT n."Id"
+            FROM "NodaTimeTranslations" AS n
+            WHERE date_add(n."Time", to_minutes(1)) = TIME '12:31:45'
+            """);
     }
 
-    [Fact]
-    public async Task PlusSeconds()
+    [Theory]
+    [MemberData(nameof(IsAsyncData))]
+    public async Task PlusSeconds(bool async)
     {
-        await using var context = Fixture.CreateContext();
-        await NodaTimeTranslationTestHelpers.AssertTranslatedQuery(
-            context.Values.Where(value => value.Time.PlusSeconds(1) == new LocalTime(12, 30, 46)),
-            "to_seconds(");
+        await AssertQuery(async, ss => ss.Set<NodaTimeTranslationValue>()
+            .Where(value => value.Time.PlusSeconds(1) == new LocalTime(12, 30, 46))
+            .Select(value => value.Id));
+
+        AssertSql(
+            """
+            SELECT n."Id"
+            FROM "NodaTimeTranslations" AS n
+            WHERE date_add(n."Time", to_seconds(1)) = TIME '12:30:46'
+            """);
     }
 
-    [Fact]
-    public async Task PlusMilliseconds()
+    [Theory]
+    [MemberData(nameof(IsAsyncData))]
+    public async Task PlusMilliseconds(bool async)
     {
-        await using var context = Fixture.CreateContext();
-        await NodaTimeTranslationTestHelpers.AssertTranslatedQuery(
-            context.Values.Where(value => value.Time.PlusMilliseconds(1) == new LocalTime(12, 30, 45, 1)),
-            "to_milliseconds(");
+        await AssertQuery(async, ss => ss.Set<NodaTimeTranslationValue>()
+            .Where(value => value.Time.PlusMilliseconds(1) == new LocalTime(12, 30, 45, 1))
+            .Select(value => value.Id));
+
+        AssertSql(
+            """
+            SELECT n."Id"
+            FROM "NodaTimeTranslations" AS n
+            WHERE date_add(n."Time", to_milliseconds(1)) = TIME '12:30:45.001'
+            """);
     }
 
-    [Fact]
-    public async Task MinusMinutes()
+    [Theory]
+    [MemberData(nameof(IsAsyncData))]
+    public async Task MinusMinutes(bool async)
     {
-        await using var context = Fixture.CreateContext();
-        await NodaTimeTranslationTestHelpers.AssertTranslatedQuery(
-            context.Values.Where(value => value.Time.Minus(Period.FromMinutes(value.Id * 30)) == new LocalTime(12, 0, 45)),
-            "to_minutes(");
+        await AssertQuery(async, ss => ss.Set<NodaTimeTranslationValue>()
+            .Where(value => value.Time.Minus(Period.FromMinutes(value.Id * 30)) == new LocalTime(12, 0, 45))
+            .Select(value => value.Id));
+
+        AssertSql(
+            """
+            SELECT n."Id"
+            FROM "NodaTimeTranslations" AS n
+            WHERE (n."Time" - to_minutes(CAST(n."Id" * 30 AS BIGINT))) = TIME '12:00:45'
+            """);
     }
 
-    [Fact]
-    public async Task PlusPeriod()
+    [Theory]
+    [MemberData(nameof(IsAsyncData))]
+    public async Task PlusPeriod(bool async)
     {
-        await using var context = Fixture.CreateContext();
-        await NodaTimeTranslationTestHelpers.AssertTranslatedQuery(
-            context.Values.Where(value => value.Time.Plus(Period.FromSeconds(value.Id * 15)) == new LocalTime(12, 31, 0)),
-            "to_seconds(");
+        await AssertQuery(async, ss => ss.Set<NodaTimeTranslationValue>()
+            .Where(value => value.Time.Plus(Period.FromSeconds(value.Id * 15)) == new LocalTime(12, 31, 0))
+            .Select(value => value.Id));
+
+        AssertSql(
+            """
+            SELECT n."Id"
+            FROM "NodaTimeTranslations" AS n
+            WHERE (n."Time" + to_seconds(CAST(n."Id" * 15 AS BIGINT))) = TIME '12:31:00'
+            """);
     }
+
+    private void AssertSql(params string[] expected)
+        => Fixture.TestSqlLoggerFactory.AssertBaseline(expected);
 }

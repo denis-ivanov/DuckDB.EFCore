@@ -12,31 +12,54 @@ public class InstantTranslationsTest : QueryTestBase<NodaTimeTranslationFixture>
         Fixture.TestSqlLoggerFactory.SetTestOutputHelper(testOutputHelper);
     }
 
-    [Fact]
-    public async Task ToUnixTimeSeconds()
+    [Theory]
+    [MemberData(nameof(IsAsyncData))]
+    public async Task ToUnixTimeSeconds(bool async)
     {
-        await using var context = Fixture.CreateContext();
-        await NodaTimeTranslationTestHelpers.AssertTranslatedQuery(
-            context.Values.Where(value => value.Instant.ToUnixTimeSeconds() == 1_704_198_645),
-            "epoch(");
+        await AssertQuery(async, ss => ss.Set<NodaTimeTranslationValue>()
+            .Where(value => value.Instant.ToUnixTimeSeconds() == 1_704_198_645)
+            .Select(value => value.Id));
+
+        AssertSql(
+            """
+            SELECT n."Id"
+            FROM "NodaTimeTranslations" AS n
+            WHERE CAST(floor(epoch(n."Instant")) AS BIGINT) = 1704198645
+            """);
     }
 
-    [Fact]
-    public async Task ToUnixTimeMilliseconds()
+    [Theory]
+    [MemberData(nameof(IsAsyncData))]
+    public async Task ToUnixTimeMilliseconds(bool async)
     {
-        await using var context = Fixture.CreateContext();
-        await NodaTimeTranslationTestHelpers.AssertTranslatedQuery(
-            context.Values.Where(value => value.Instant.ToUnixTimeMilliseconds() == 1_704_198_645_000),
-            "epoch(");
+        await AssertQuery(async, ss => ss.Set<NodaTimeTranslationValue>()
+            .Where(value => value.Instant.ToUnixTimeMilliseconds() == 1_704_198_645_000)
+            .Select(value => value.Id));
+
+        AssertSql(
+            """
+            SELECT n."Id"
+            FROM "NodaTimeTranslations" AS n
+            WHERE CAST(floor(epoch(n."Instant") * 1000.0) AS BIGINT) = 1704198645000
+            """);
     }
 
-    [Fact]
-    public async Task FromUnixTimeSeconds()
+    [Theory]
+    [MemberData(nameof(IsAsyncData))]
+    public async Task FromUnixTimeSeconds(bool async)
     {
-        await using var context = Fixture.CreateContext();
-        await NodaTimeTranslationTestHelpers.AssertTranslatedQuery(
-            context.Values.Where(value => Instant.FromUnixTimeSeconds(value.Id) == Instant.FromUnixTimeSeconds(1)),
-            "to_timestamp(");
+        await AssertQuery(async, ss => ss.Set<NodaTimeTranslationValue>()
+            .Where(value => Instant.FromUnixTimeSeconds(value.Id) == Instant.FromUnixTimeSeconds(1))
+            .Select(value => value.Id));
+
+        AssertSql(
+            """
+            SELECT n."Id"
+            FROM "NodaTimeTranslations" AS n
+            WHERE to_timestamp(CAST(CAST(n."Id" AS BIGINT) AS DOUBLE)) = TIMESTAMPTZ '1970-01-01 00:00:01+00'
+            """);
     }
 
+    private void AssertSql(params string[] expected)
+        => Fixture.TestSqlLoggerFactory.AssertBaseline(expected);
 }
