@@ -25,7 +25,7 @@ public class DuckDBMemberTranslatorProvider : RelationalMemberTranslatorProvider
             new DuckDBBitStringMemberTranslator(dependencies.SqlExpressionFactory),
             new DuckDBStringMemberTranslator(dependencies.SqlExpressionFactory),
             new DuckDBDateOnlyMemberTranslator(dependencies.SqlExpressionFactory),
-            new DuckDBDateTimeMemberTranslator(dependencies.SqlExpressionFactory, typeMappingSource),
+            new DuckDBDateTimeMemberTranslator((DuckDBSqlExpressionFactory)dependencies.SqlExpressionFactory, typeMappingSource),
             new DuckDBDateTimeOffsetMemberTranslator(dependencies.SqlExpressionFactory),
             new DuckDBTimeOnlyMemberTranslator(dependencies.SqlExpressionFactory),
             new DuckDBTimeSpanMemberTranslator(dependencies.SqlExpressionFactory),

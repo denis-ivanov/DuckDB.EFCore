@@ -65,22 +65,12 @@ public class DuckDBDateOnlyMemberTranslator : IMemberTranslator
 
         if (member == DayOfWeek)
         {
-            return _sqlExpressionFactory.Function(
-                name: "dayofweek",
-                arguments: [instance],
-                argumentsPropagateNullability: [true],
-                nullable: true,
-                returnType: typeof(int));
+            return _sqlExpressionFactory.DayOfWeek(instance);
         }
 
         if (member == DayOfYear)
         {
-            return _sqlExpressionFactory.Function(
-                name: "dayofyear",
-                arguments: [instance],
-                argumentsPropagateNullability: [true],
-                nullable: true,
-                returnType: typeof(int));
+            return _sqlExpressionFactory.DayOfYear(instance);
         }
 
         if (member == DayNumber)

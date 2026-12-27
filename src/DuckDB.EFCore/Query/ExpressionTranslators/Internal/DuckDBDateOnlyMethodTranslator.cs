@@ -45,19 +45,19 @@ public class DuckDBDateOnlyMethodTranslator : IMethodCallTranslator
         IReadOnlyList<SqlExpression> arguments,
         IDiagnosticsLogger<DbLoggerCategory.Query> logger)
     {
-        if (method == AddYears)
+        if (method == AddYears && instance is not null)
         {
-            return _sqlExpressionFactory.AddYears(instance, arguments[0], typeof(DateOnly));
+            return _sqlExpressionFactory.DateAdd(instance, _sqlExpressionFactory.ToYears(arguments[0]));
         }
 
-        if (method == AddMonths)
+        if (method == AddMonths && instance is not null)
         {
-            return _sqlExpressionFactory.AddMonths(instance, arguments[0], typeof(DateOnly));
+            return _sqlExpressionFactory.DateAdd(instance, _sqlExpressionFactory.ToMonths(arguments[0]));
         }
 
         if (method == AddDays)
         {
-            return _sqlExpressionFactory.AddDays(instance, arguments[0], typeof(DateOnly));
+            return _sqlExpressionFactory.DateAdd(instance, _sqlExpressionFactory.ToDays(arguments[0]));
         }
 
         if (method == FromDateTime)

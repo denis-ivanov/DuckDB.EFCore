@@ -51,17 +51,17 @@ public class DuckDBDateTimeMethodTranslator : IMethodCallTranslator
 
         if (method == AddYears)
         {
-            return _sqlExpressionFactory.AddYears(instance, arguments[0], typeof(DateTime));
+            return _sqlExpressionFactory.DateAdd(instance, _sqlExpressionFactory.ToYears(arguments[0]));
         }
 
         if (method == AddMonths)
         {
-            return _sqlExpressionFactory.AddMonths(instance, arguments[0], typeof(DateTime));
+            return _sqlExpressionFactory.DateAdd(instance, _sqlExpressionFactory.ToMonths(arguments[0]));
         }
 
         if (method == AddDays)
         {
-            return _sqlExpressionFactory.AddDays(instance, arguments[0], typeof(DateTime));
+            return _sqlExpressionFactory.DateAdd(instance, _sqlExpressionFactory.ToDays(arguments[0]));
         }
         
         return null;

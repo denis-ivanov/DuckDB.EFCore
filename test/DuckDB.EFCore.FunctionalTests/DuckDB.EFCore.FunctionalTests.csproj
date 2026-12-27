@@ -11,6 +11,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\DuckDB.EFCore.NodaTime\DuckDB.EFCore.NodaTime.csproj" />
     <ProjectReference Include="..\..\src\DuckDB.EFCore.NTS\DuckDB.EFCore.NTS.csproj" />
     <ProjectReference Include="..\..\src\DuckDB.EFCore\DuckDB.EFCore.csproj" />
   </ItemGroup>

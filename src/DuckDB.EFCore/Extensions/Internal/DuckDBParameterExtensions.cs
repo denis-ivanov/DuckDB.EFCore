@@ -2,7 +2,7 @@
 
 namespace DuckDB.EFCore.Extensions.Internal;
 
-internal static class DuckDBParameterExtensions
+public static class DuckDBParameterExtensions
 {
     public static DuckDBParameter RemoveDollarSign(this DuckDBParameter parameter)
     {

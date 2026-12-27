@@ -1,0 +1,32 @@
+﻿using DuckDB.NET.Native;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
+using NodaTime;
+
+namespace DuckDB.EFCore.NodaTime.Storage.ValueConverters;
+
+/// <summary>
+///     Converts NodaTime <see cref="LocalTime" /> values to and from DuckDB <c>TIME</c> values.
+/// </summary>
+public class DuckDBTimeValueConverter : ValueConverter<LocalTime, DuckDBTimeOnly>
+{
+    /// <summary>
+    ///     Gets the singleton converter instance.
+    /// </summary>
+    public static DuckDBTimeValueConverter Instance { get; } = new();
+
+    /// <summary>
+    ///     Initializes a new instance of the <see cref="DuckDBTimeValueConverter" /> class.
+    /// </summary>
+    public DuckDBTimeValueConverter()
+        : base(
+        x => new DuckDBTimeOnly(
+            (byte)x.Hour,
+            (byte)x.Minute,
+            (byte)x.Second,
+            x.NanosecondOfSecond / 1000),
+        x => LocalTime.FromTicksSinceMidnight(
+            ((long)x.Hour * 3600 + x.Min * 60 + x.Sec) * TimeSpan.TicksPerSecond
+            + (long)x.Microsecond * 10))
+    {
+    }
+}

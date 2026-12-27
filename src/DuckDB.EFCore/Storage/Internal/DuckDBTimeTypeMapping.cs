@@ -19,11 +19,11 @@ namespace DuckDB.EFCore.Storage.Internal;
 public class DuckDBTimeTypeMapping : RelationalTypeMapping
 {
     // TODO Use DuckDBType as a key. But it does not contain TIME_NS.
-    private static readonly IReadOnlyDictionary<string, string> Formats = new Dictionary<string, string>
+    private static readonly IReadOnlyDictionary<DuckDBType, string> Formats = new Dictionary<DuckDBType, string>
     {
-        ["TIME"] = @"TIME '{0:HH\:mm\:ss\.FFFFFFF}'",
-        ["TIMETZ"] = @"TIMETZ '{0:HH\:mm\:ss\.FFFFFFF}'",
-        ["TIME_NS"] = @"'{0:HH\:mm\:ss\.FFFFFFF}00'::TIME_NS"
+        [DuckDBType.Time] = @"TIME '{0:HH\:mm\:ss\.FFFFFFF}'",
+        [DuckDBType.TimeTz] = @"TIMETZ '{0:HH\:mm\:ss\.FFFFFFF}'",
+        [DuckDBType.TimeNs] = @"'{0:HH\:mm\:ss\.FFFFFFF}00'::TIME_NS"
     };
 
     internal static readonly RelationalTypeMapping Time = new DuckDBTimeTypeMapping(
@@ -121,7 +121,7 @@ public class DuckDBTimeTypeMapping : RelationalTypeMapping
     {
         get
         {
-            return Formats.TryGetValue(StoreType, out var format) ? format : base.SqlLiteralFormatString;
+            return Formats.TryGetValue(DuckDbType, out var format) ? format : base.SqlLiteralFormatString;
         }
     }
 }
