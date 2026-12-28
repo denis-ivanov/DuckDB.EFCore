@@ -23,7 +23,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="NodaTime" Version="3.3.7" />
+    <PackageReference Include="NodaTime" Version="3.3.9" />
     <PackageReference Include="NodaTime.Serialization.SystemTextJson" Version="1.4.0" />
   </ItemGroup>
 
