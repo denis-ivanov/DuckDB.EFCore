@@ -37,87 +37,9 @@ public class TPTGearsOfWarQueryDuckDBTest : TPTGearsOfWarQueryRelationalTestBase
     }
 
     [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
-    public override Task Outer_parameter_in_group_join_with_DefaultIfEmpty(bool async)
-    {
-        return base.Outer_parameter_in_group_join_with_DefaultIfEmpty(async);
-    }
-
-    [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
-    public override Task Outer_parameter_in_join_key(bool async)
-    {
-        return base.Outer_parameter_in_join_key(async);
-    }
-
-    [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
-    public override Task Outer_parameter_in_join_key_inner_and_outer(bool async)
-    {
-        return base.Outer_parameter_in_join_key_inner_and_outer(async);
-    }
-
-    [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
-    public override Task Projecting_property_converted_to_nullable_into_member_access(bool async)
-    {
-        return base.Projecting_property_converted_to_nullable_into_member_access(async);
-    }
-
-    [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
-    public override Task Select_null_propagation_negative3(bool async)
-    {
-        return base.Select_null_propagation_negative3(async);
-    }
-
-    [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
     public override Task Select_null_propagation_negative4(bool async)
     {
         return base.Select_null_propagation_negative4(async);
-    }
-
-    [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
-    public override Task Select_null_propagation_negative5(bool async)
-    {
-        return base.Select_null_propagation_negative5(async);
-    }
-
-    [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
-    public override Task Select_StartsWith_with_null_parameter_as_argument(bool async)
-    {
-        return base.Select_StartsWith_with_null_parameter_as_argument(async);
-    }
-
-    [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
-    public override Task SelectMany_predicate_after_navigation_with_non_equality_comparison_DefaultIfEmpty_converted_to_left_join(bool async)
-    {
-        return base.SelectMany_predicate_after_navigation_with_non_equality_comparison_DefaultIfEmpty_converted_to_left_join(async);
-    }
-
-    [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
-    public override Task SelectMany_predicate_with_non_equality_comparison_with_Take_doesnt_convert_to_join(bool async)
-    {
-        return base.SelectMany_predicate_with_non_equality_comparison_with_Take_doesnt_convert_to_join(async);
-    }
-
-    [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
-    public override Task Subquery_projecting_non_nullable_scalar_contains_non_nullable_value_doesnt_need_null_expansion(bool async)
-    {
-        return base.Subquery_projecting_non_nullable_scalar_contains_non_nullable_value_doesnt_need_null_expansion(async);
-    }
-
-    [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
-    public override Task Subquery_projecting_non_nullable_scalar_contains_non_nullable_value_doesnt_need_null_expansion_negated(bool async)
-    {
-        return base.Subquery_projecting_non_nullable_scalar_contains_non_nullable_value_doesnt_need_null_expansion_negated(async);
-    }
-
-    [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
-    public override Task Subquery_projecting_nullable_scalar_contains_nullable_value_needs_null_expansion(bool async)
-    {
-        return base.Subquery_projecting_nullable_scalar_contains_nullable_value_needs_null_expansion(async);
-    }
-
-    [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
-    public override Task Subquery_projecting_nullable_scalar_contains_nullable_value_needs_null_expansion_negated(bool async)
-    {
-        return base.Subquery_projecting_nullable_scalar_contains_nullable_value_needs_null_expansion_negated(async);
     }
 
     [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]

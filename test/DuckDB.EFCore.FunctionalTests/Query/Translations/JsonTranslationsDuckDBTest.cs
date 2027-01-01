@@ -10,24 +10,6 @@ public class JsonTranslationsDuckDBTest : JsonTranslationsRelationalTestBase<Jso
     {
     }
 
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override async Task JsonPathExists_on_complex_property()
-    {
-        await base.JsonPathExists_on_complex_property();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override async Task JsonPathExists_on_owned_entity()
-    {
-        await base.JsonPathExists_on_owned_entity();
-    }
-
-    [Fact(Skip = DuckDBSkipReasons.Tbd)]
-    public override async Task JsonPathExists_on_scalar_string_column()
-    {
-        await base.JsonPathExists_on_scalar_string_column();
-    }
-
     public class JsonTranslationsQueryDuckDBFixture : JsonTranslationsQueryFixtureBase, ITestSqlLoggerFactory
     {
         protected override ITestStoreFactory TestStoreFactory

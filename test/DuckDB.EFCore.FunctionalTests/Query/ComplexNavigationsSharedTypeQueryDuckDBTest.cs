@@ -40,10 +40,4 @@ public class ComplexNavigationsSharedTypeQueryDuckDBTest : ComplexNavigationsSha
     {
         await base.Optional_navigation_inside_nested_method_call_translated_to_join_keeps_original_nullability(async);
     }
-
-    [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
-    public override Task SelectMany_subquery_with_custom_projection(bool async)
-    {
-        return base.SelectMany_subquery_with_custom_projection(async);
-    }
 }

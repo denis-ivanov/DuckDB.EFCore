@@ -51,6 +51,7 @@ public class DuckDBDatabaseModelFactory : DatabaseModelFactory
             FillConstraints((DuckDBConnection)connection, databaseModel);
             FillIndexes((DuckDBConnection)connection, databaseModel);
             FillSequences((DuckDBConnection)connection, databaseModel);
+            FillTriggers((DuckDBConnection)connection, databaseModel);
         }
         finally
         {
@@ -404,6 +405,24 @@ public class DuckDBDatabaseModelFactory : DatabaseModelFactory
             };
 
             database.Sequences.Add(sequence);
+        }
+    }
+
+    private void FillTriggers(DuckDBConnection connection, DatabaseModel database)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = "SELECT * FROM duckdb_triggers()";
+        using var reader = command.ExecuteReader();
+
+        while (reader.Read())
+        {
+            var schemaName = reader.GetString("schema_name");
+            var tableName = reader.GetString("table_name");
+            var triggerName = reader.GetString("trigger_name");
+            
+            var table = database.Tables.SingleOrDefault(e => e.Schema == schemaName && e.Name == tableName);
+
+            table?.Triggers.Add(new DatabaseTrigger { Name = triggerName });
         }
     }
 
