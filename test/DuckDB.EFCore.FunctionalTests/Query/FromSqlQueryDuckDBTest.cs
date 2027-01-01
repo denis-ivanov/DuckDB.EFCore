@@ -122,12 +122,6 @@ public class FromSqlQueryDuckDBTest : FromSqlQueryTestBase<NorthwindQueryDuckDBF
         await base.FromSqlRaw_queryable_simple_projection_composed(async);
     }
 
-    // [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
-    // public override async Task<string?> FromSqlRaw_queryable_with_parameters_and_closure(bool async)
-    // {
-    //     return await base.FromSqlRaw_queryable_with_parameters_and_closure(async);
-    // }
-
     [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
     public override Task FromSqlRaw_with_db_parameters_called_multiple_times(bool async)
     {

@@ -14,24 +14,6 @@ public class SqlQueryDuckDBTest : SqlQueryTestBase<NorthwindQueryDuckDBFixture<N
     }
 
     [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
-    public override Task Bad_data_error_handling_null(bool async)
-    {
-        return base.Bad_data_error_handling_null(async);
-    }
-
-    [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
-    public override Task Bad_data_error_handling_null_no_tracking(bool async)
-    {
-        return base.Bad_data_error_handling_null_no_tracking(async);
-    }
-
-    [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
-    public override Task Bad_data_error_handling_null_projection(bool async)
-    {
-        return base.Bad_data_error_handling_null_projection(async);
-    }
-
-    [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
     public override Task Multiple_occurrences_of_SqlQuery_with_db_parameter_adds_two_parameters(bool async)
     {
         return base.Multiple_occurrences_of_SqlQuery_with_db_parameter_adds_two_parameters(async);
@@ -108,12 +90,6 @@ public class SqlQueryDuckDBTest : SqlQueryTestBase<NorthwindQueryDuckDBFixture<N
     {
         return base.SqlQueryRaw_queryable_with_null_parameter(async);
     }
-
-    // [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
-    // public override Task<string> SqlQueryRaw_queryable_with_parameters_and_closure(bool async)
-    // {
-    //     return base.SqlQueryRaw_queryable_with_parameters_and_closure(async);
-    // }
 
     [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
     public override Task SqlQueryRaw_with_db_parameters_called_multiple_times(bool async)

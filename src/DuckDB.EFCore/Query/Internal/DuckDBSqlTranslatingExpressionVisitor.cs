@@ -76,6 +76,39 @@ public class DuckDBSqlTranslatingExpressionVisitor : RelationalSqlTranslatingExp
     {
         var method = methodCallExpression.Method;
 
+        if (method.DeclaringType == typeof(RelationalDbFunctionsExtensions)
+            && method.Name == nameof(RelationalDbFunctionsExtensions.JsonPathExists)
+            && methodCallExpression.Object is null
+            && methodCallExpression.Arguments is [_, var json, var path])
+        {
+            if (Translate(path) is not SqlExpression translatedPath)
+            {
+                return QueryCompilationContext.NotTranslatedExpression;
+            }
+
+#pragma warning disable EF1001 // TranslateProjection() is pubternal
+            var translatedJson = TranslateProjection(json) switch
+            {
+                SqlExpression scalar => scalar,
+                RelationalStructuralTypeShaperExpression
+                {
+                    ValueBufferExpression: JsonQueryExpression { JsonColumn: var column }
+                } => column,
+                _ => null
+            };
+#pragma warning restore EF1001
+
+            return translatedJson is null
+                ? QueryCompilationContext.NotTranslatedExpression
+                : Dependencies.SqlExpressionFactory.Function(
+                    "json_exists",
+                    [translatedJson, translatedPath],
+                    nullable: true,
+                    argumentsPropagateNullability: [true, true],
+                    typeof(bool),
+                    Dependencies.TypeMappingSource.FindMapping(typeof(bool)));
+        }
+
         if (method.DeclaringType == typeof(string)
             && (method == StringJoinWithStringArray
                 || method == StringJoinWithObjectArray

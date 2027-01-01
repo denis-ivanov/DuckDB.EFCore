@@ -15,12 +15,6 @@ public class OperatorsQueryDuckDbTest : OperatorsQueryTestBase
         return base.Complex_predicate_with_bitwise_and_modulo_and_negation();
     }
 
-    [Theory(Skip = DuckDBSkipReasons.Tbd), MemberData(nameof(IsAsyncData))]
-    public override Task Concat_and_json_scalar(bool async)
-    {
-        return base.Concat_and_json_scalar(async);
-    }
-
     [Fact(Skip = DuckDBSkipReasons.Tbd)]
     public override Task Projection_with_not_and_negation_on_integer()
     {
